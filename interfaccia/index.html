@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faraz Haghgoo | Creative Developer</title>
+  <meta name="description"
+    content="Faraz Haghgoo - Full Stack Developer and Creative Coder based in Turin, Italy. Specializing in surreal digital experiences and high-performance web applications.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Space+Grotesk:wght@300;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Remix Icon -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <!-- Three.js (Local) -->
+  <script src="libs/three.min.js"></script>
+
+  <!-- Background Animation Container -->
+  <canvas id="background-paths"></canvas>
+
+  <!-- Navigation -->
+  <nav class="glass-nav">
+    <div class="logo">FH</div>
+    <ul class="nav-links">
+      <li><a href="#home">Intro</a></li>
+      <li><a href="#profile">Who I Am</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <!-- Hanging Lamp Switch -->
+    <div class="lamp-toggle" id="lampToggle" title="Toggle Dark/Light Mode">
+      <div class="lamp-string"></div>
+      <div class="lamp-knob"></div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Header Section -->
+    <section id="home" class="hero-section">
+      <div class="content-wrapper">
+        <h1 class="hero-title">Faraz Haghgoo</h1>
+        <h2 class="hero-subtitle">developer full stack</h2>
+        <p class="hero-text">Crafting digital experiences that defy the ordinary.</p>
+      </div>
+    </section>
+
+    <!-- Merged Profile Section (Who I Am + Services) -->
+    <section id="profile" class="profile-section">
+      <div class="content-wrapper">
+        <h2 class="section-title">Who I Am & What I Do</h2>
+
+        <div class="about-content">
+          <p>I am a passionate developer based in Turin, Italy dedicated to building software that merges functionality
+            with surreal aesthetics. I believe code is a canvas for creativity.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <h3>Web Development</h3>
+            <p>Building responsive, high-performance websites with modern technologies.</p>
+          </div>
+          <div class="service-card">
+            <h3>UI/UX Design</h3>
+            <p>Creating intuitive and visually stunning user interfaces.</p>
+          </div>
+          <div class="service-card">
+            <h3>Creative Coding</h3>
+            <p>Interactive web experiences and animations that captivate users.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+      <div class="content-wrapper">
+        <h2 class="section-title">Selected Projects</h2>
+        <div class="projects-grid">
+          <a href="new1/new.html" class="project-card" target="_blank">
+            <div class="card-media">
+              <img src="https://placehold.co/600x400/1a1a1a/a78bfa?text=Neuro+Digital" alt="Neuro Digital Horizon"
+                class="project-img">
+              <iframe src="new1/new.html" class="project-iframe" title="Neuro Digital Horizon" loading="lazy"
+                scrolling="no"></iframe>
+            </div>
+            <div class="project-info">
+              <h3>Neuro Digital Horizon</h3>
+              <p>Interactive 3D Experience</p>
+            </div>
+          </a>
+          <a href="#" class="project-card" target="_blank">
+            <div class="card-media">
+              <img src="https://placehold.co/600x400/1a1a1a/2dd4bf?text=Neon+Dashboard" alt="Neon Dashboard"
+                class="project-img">
+              <iframe src="about:blank" class="project-iframe" title="Neon Dashboard" loading="lazy"
+                scrolling="no"></iframe>
+            </div>
+            <div class="project-info">
+              <h3>Neon Dashboard</h3>
+              <p>Futuristic Analytics UI</p>
+            </div>
+          </a>
+          <a href="#" class="project-card" target="_blank">
+            <div class="card-media">
+              <img src="https://placehold.co/600x400/1a1a1a/f472b6?text=AI+Art+Gen" alt="AI Art Generator"
+                class="project-img">
+              <iframe src="about:blank" class="project-iframe" title="AI Art Generator" loading="lazy"
+                scrolling="no"></iframe>
+            </div>
+            <div class="project-info">
+              <h3>AI Art Generator</h3>
+              <p>Creative Tools</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contact" class="contact-section">
+      <div class="content-wrapper">
+        <h2 class="section-title">Let's Connect</h2>
+        <div class="contact-buttons">
+          <a href="mailto:farazhaghgoo@gmail.com" class="btn btn-primary" title="Email Me">
+            <i class="ri-mail-send-line icon"></i>
+          </a>
+          <a href="https://github.com/FarazHaghgoo" class="btn btn-github" target="_blank" title="GitHub Profile">
+            <i class="ri-github-fill icon"></i>
+          </a>
+          <a href="https://wa.me/393515624279" class="btn btn-whatsapp" target="_blank" title="WhatsApp Me">
+            <i class="ri-whatsapp-line icon"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/faraz-haghgoo-6b4a64252" class="btn btn-linkedin" target="_blank"
+            title="LinkedIn Profile">
+            <i class="ri-linkedin-fill icon"></i>
+          </a>
+        </div>
+        <p class="location-text">Based in Turin, Italy</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- GSAP Libraries (Local) -->
+  <script src="libs/gsap.min.js"></script>
+  <script src="libs/ScrollTrigger.min.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+
+</html>

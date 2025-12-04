@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neuro-Digital Horizon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #171717;
+            --text-primary: #ededed;
+            --text-secondary: #a1a1aa;
+            --accent-color: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            --gradient-start: #60a5fa;
+            --gradient-end: #a78bfa;
+            --font-main: 'Outfit', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Noise Overlay */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        #neural-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            background: rgba(23, 23, 23, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 4rem;
+            border-radius: 32px;
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            /* Initial opacity handled by GSAP */
+        }
+
+        /* Ambient Glow */
+        .content-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.5), transparent);
+        }
+
+        header {
+            margin-bottom: 3.5rem;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+        }
+
+        .lead {
+            font-size: 1.35rem;
+            color: #e2e8f0;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        p {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            font-size: 1.125rem;
+            line-height: 1.8;
+        }
+
+        strong {
+            color: #f8fafc;
+            font-weight: 600;
+        }
+
+        .highlight-box {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.05), transparent);
+            border-left: 4px solid #3b82f6;
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 0 16px 16px 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            color: #e2e8f0;
+            font-style: italic;
+            font-size: 1.25rem;
+        }
+
+        /* Chart Section */
+        .chart-section {
+            margin: 4rem 0;
+            padding: 2.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .chart-section h2 {
+            color: #f8fafc;
+            margin-bottom: 1rem;
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            margin-top: 4rem;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .content-wrapper {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2.25rem;
+            }
+
+            .cta-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+    <canvas id="neural-canvas"></canvas>
+    <main class="container">
+        <article class="content-wrapper">
+            <header class="hero-section">
+                <div class="badge">Future Tech</div>
+                <h1 class="hero-title">The Neuro-Digital Horizon</h1>
+            </header>
+
+            <div class="text-content">
+                <p class="lead reveal-text">
+                    As we stand on the precipice of a new era, the boundary between biology and technology is becoming
+                    increasingly porous. The future of the human brain is likely not merely biological, but hybrid.
+                </p>
+
+                <p class="reveal-text">
+                    We are moving towards an era of <strong>"neural co-evolution,"</strong> where Brain-Computer
+                    Interfaces (BCIs) will no longer just restore lost senses for the disabled, but augment the
+                    fundamental cognitive capacities of the healthy.
+                </p>
+
+                <div class="chart-section reveal-text">
+                    <h2>The Acceleration of Bandwidth</h2>
+                    <p>The rate at which our brains can communicate with digital devices is growing exponentially. From
+                        early simple electrodes to high-density neural lace, the bandwidth of human-computer interaction
+                        is set to explode.</p>
+                    <div class="chart-container">
+                        <canvas id="bciChart"></canvas>
+                    </div>
+                </div>
+
+                <p class="reveal-text">
+                    Imagine a world where memory is not limited by synaptic plasticity but expanded by secure cloud
+                    storage, or where complex concepts are not learned over years but assimilated in moments. This
+                    integration promises to unlock the brain's latent potential, allowing for direct thought-to-thought
+                    communication and processing speeds that rival supercomputers.
+                </p>
+
+                <div class="highlight-box reveal-text">
+                    <p>
+                        However, this fusion also beckons profound ethical paradoxes: if our thoughts become digital
+                        signals, do they become hackable?
+                    </p>
+                </div>
+
+                <div class="reveal-text">
+                    <h2>Ethical Frontiers</h2>
+                    <p>
+                        As we merge with our machines, we will face the ultimate challenge of upgrading our "hardware"
+                        while
+                        preserving the intangible essence of our humanity. Issues of privacy, identity, and autonomy
+                        will need to be redefined for a species that exists simultaneously in biological and digital
+                        realms.
+                    </p>
+                </div>
+
+                <div class="cta-section">
+                    <a href="#" class="btn btn-primary">Join the Network</a>
+                    <a href="#" class="btn btn-secondary">Explore Research</a>
+                </div>
+            </div>
+        </article>
+    </main>
+    <script src="assets/js/background.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

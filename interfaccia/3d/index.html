@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive 3D Portfolio - Drive & Explore</title>
+    <meta name="description"
+        content="An interactive 3D portfolio experience where you drive a car through a virtual world to explore projects and skills.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h2 class="loading-text">Loading Experience...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loading-progress"></div>
+            </div>
+            <p class="loading-percentage" id="loading-percentage">0%</p>
+        </div>
+    </div>
+
+    <!-- Instructions Overlay -->
+    <div id="instructions" class="instructions">
+        <div class="instructions-content">
+            <h1>Welcome to the Interactive Portfolio</h1>
+            <p class="subtitle">Drive around and explore the 3D world</p>
+
+            <div class="controls-grid">
+                <div class="control-item">
+                    <div class="key-group">
+                        <span class="key">W</span>
+                        <span class="key">↑</span>
+                    </div>
+                    <span class="control-label">Forward</span>
+                </div>
+                <div class="control-item">
+                    <div class="key-group">
+                        <span class="key">S</span>
+                        <span class="key">↓</span>
+                    </div>
+                    <span class="control-label">Backward</span>
+                </div>
+                <div class="control-item">
+                    <div class="key-group">
+                        <span class="key">A</span>
+                        <span class="key">←</span>
+                    </div>
+                    <span class="control-label">Turn Left</span>
+                </div>
+                <div class="control-item">
+                    <div class="key-group">
+                        <span class="key">D</span>
+                        <span class="key">→</span>
+                    </div>
+                    <span class="control-label">Turn Right</span>
+                </div>
+                <div class="control-item">
+                    <span class="key">Space</span>
+                    <span class="control-label">Brake</span>
+                </div>
+                <div class="control-item">
+                    <span class="key">R</span>
+                    <span class="control-label">Reset Position</span>
+                </div>
+            </div>
+
+            <button id="start-button" class="start-button">
+                <span>Start Driving</span>
+                <div class="button-glow"></div>
+            </button>
+
+            <p class="hint">🎮 Drive over the glowing areas to discover content</p>
+        </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div id="info-panel" class="info-panel hidden">
+        <button class="close-btn" id="close-info">&times;</button>
+        <div class="info-content" id="info-content">
+            <!-- Dynamic content will be inserted here -->
+        </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" class="hud hidden">
+        <div class="hud-item speed">
+            <span class="hud-label">Speed</span>
+            <span class="hud-value" id="speed-value">0</span>
+            <span class="hud-unit">km/h</span>
+        </div>
+        <div class="hud-hint" id="hud-hint">
+            Drive around to explore!
+        </div>
+    </div>
+
+    <!-- Canvas -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Three.js and Cannon.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cannon@0.6.2/build/cannon.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
